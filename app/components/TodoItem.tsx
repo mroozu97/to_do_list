@@ -10,38 +10,41 @@ type TodoItemProps = {
   text: string;
   completed: boolean;
   createdAt: Date;
+  priority: number;
 };
 
-export function TodoItem({ id, text, completed, createdAt }: TodoItemProps) {
-  const handleToggle = async () => {
-    await toggleTodo(id);
-  };
+export function TodoItem({ id, text, completed, createdAt, priority }: TodoItemProps) {
+    const handleToggle = async () => {
+        await toggleTodo(id);
+    };
 
-  const handleDelete = async () => {
-    await deleteTodo(id);
-  };
+    const handleDelete = async () => {
+        await deleteTodo(id);
+    };
 
-  const formattedDate = formatDate(createdAt);
+    const formattedDate = formatDate(createdAt);
 
-  return (
-    <div className={styles.todoItem}>
-      <label className={styles.todoCheckbox}>
-        <input
-          type="checkbox"
-          checked={completed}
-          onChange={handleToggle}
-        />
-        <span className={completed ? styles.completed : ''}>{text}</span>
-      </label>
-      <div className={styles.todoMeta}>
-        <span className={styles.todoDate}>{formattedDate}</span>
-        <Link href={`/edit/${id}`} className={styles.editBtn}>
-          Edytuj
-        </Link>
-        <button onClick={handleDelete} className={styles.deleteBtn}>
-          Usuń
-        </button>
-      </div>
-    </div>
-  );
+    const priorityClass = styles[`priority${priority}`]; // priority1..priority5
+
+    return (
+        <div className={`${styles.todoItem} ${priorityClass}`}>
+            <label className={styles.todoCheckbox}>
+                <input type="checkbox" checked={completed} onChange={handleToggle} />
+                <span className={completed ? styles.completed : ''}>{text}</span>
+            </label>
+
+            <div className={styles.todoMeta}>
+                {/* ✅ Widoczny priorytet */}
+                <span className={styles.priorityBadge}>P{priority}</span>
+
+                <span className={styles.todoDate}>{formattedDate}</span>
+                <Link href={`/edit/${id}`} className={styles.editBtn}>
+                    Edytuj
+                </Link>
+                <button onClick={handleDelete} className={styles.deleteBtn}>
+                    Usuń
+                </button>
+            </div>
+        </div>
+    );
 }
